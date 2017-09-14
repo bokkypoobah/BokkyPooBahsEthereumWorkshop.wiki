@@ -36,3 +36,32 @@ Welcome to the EthVoter wiki!
 <hr />
 
 ## Set Up The Parity Node
+
+### Set Up The Parity Binaries
+
+From https://github.com/paritytech/parity/releases, download the Linux x86_64 .deb file. For example:
+
+    $ wget http://parity-downloads-mirror.parity.io/v1.7.0/x86_64-unknown-linux-gnu/parity_1.7.0_amd64.deb
+    $ sudo apt install ./parity_1.7.0_amd64.deb
+
+    $ which parity
+    /usr/bin/parity
+
+<br />
+
+### Set Up The Parity Service
+
+We will use the systemd service framework
+
+    $ vi /etc/systemd/system/parity.service
+    [Unit]
+    Description=Parity
+    
+    [Service]
+    Type=simple
+    User={your username}
+    Restart=always
+    ExecStart=/usr/bin/parity --warp --port 30303 --jsonrpc-port 8545 --no-dapps --no-ui
+
+    [Install]
+    WantedBy=default.target
