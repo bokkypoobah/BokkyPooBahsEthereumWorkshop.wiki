@@ -65,3 +65,17 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
 
     [Install]
     WantedBy=default.target
+
+<br />
+
+### Control The Parity Service
+
+    # Start service
+    sudo systemctl start parity
+    # Stop service
+    sudo systemctl stop parity
+    # View all logs
+    sudo journalctl -u parity
+    # Tail log
+    sudo journalctl -f -u parity
+
