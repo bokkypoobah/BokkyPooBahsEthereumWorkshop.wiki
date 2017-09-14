@@ -29,6 +29,7 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
 
 * Hosted on `172.104.5.185`, this is a [Linode 2GB](https://www.linode.com/pricing) plan costing USD 10 per month for a 2Gb RAM 30Gb storage server.
 * Set up the DNS `ethvoter.thedao.fund` to point to `172.104.5.185`
+* Installed Ubuntu 16.04 LTS Disk
 
 <br />
 
@@ -72,6 +73,13 @@ Update `/etc/hosts` and `/etc/hostname` to make the change above survive reboots
 
     $ cat /etc/hostname
     ethvoter
+
+Disable `root` login
+
+    $ sudo vi /etc/ssh/sshd_config
+    ...
+    PermitRootLogin no
+    ...
 
 <br />
 
