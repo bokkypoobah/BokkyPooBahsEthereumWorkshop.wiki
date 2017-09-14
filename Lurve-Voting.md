@@ -12,7 +12,7 @@ Sending the transaction to the first address will register a vote of **No** and 
 
 Each account can only vote once, either a **No** or **Yes**.
 
-Any ethers sent with the transaction will be returned back to the user's account.
+Any ethers sent with the transaction will be returned back to the user's account. Transactions sending 0 ETH are accepted, and preferred.
 
 <br />
 
