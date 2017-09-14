@@ -16,6 +16,8 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
   * [Set Up The Parity Binaries](#set-up-the-parity-binaries)
   * [Set Up The Parity Service](#set-up-the-parity-service)
   * [Control The Parity Service](#control-the-partiy-service)
+* [Set Up The Go Ethereum Environment](#set-up-the-go-ethereum-environment)
+  * [Set Up The Geth Binaries](#set-up-the-geth-binaries)
 
 <br />
 
@@ -96,7 +98,20 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
 
 <hr />
 
-## Set Up Go Ethereum Environment
+## Set Up The Go Ethereum Environment
 
 We will be using Go Ethereum (`geth`) as a command line JavaScript console.
 
+### Set Up The Geth Binaries
+
+From [https://github.com/ethereum/go-ethereum/wiki/Installation-Instructions-for-Ubuntu](https://github.com/ethereum/go-ethereum/wiki/Installation-Instructions-for-Ubuntu):
+
+    $ sudo apt-get install software-properties-common
+    $ sudo add-apt-repository -y ppa:ethereum/ethereum
+    $ sudo apt-get update
+    $ sudo apt-get install ethereum
+
+    $ which geth
+    /usr/bin/geth
+
+<br />
