@@ -12,6 +12,7 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
 
 * [Set Up Virtual Server](#set-up-virtual-server)
   * [Set Up Users](#set-up-users)
+  * [Set Up Apache](#set-up-apache)
   * [Other Virtual Server Housekeeping Tasks](#other-virtual-server-housekeeping-tasks)
 * [Set Up The Parity Node](#set-up-the-parity-node)
   * [Set Up The Parity Binaries](#set-up-the-parity-binaries)
