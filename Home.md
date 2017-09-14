@@ -2,6 +2,8 @@ Welcome to the EthVoter wiki!
 
 Ethereum Australia Dev Swamp invite link [https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA](https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA)
 
+NOTE: This is not a highly secured environment, but more a sandbox for developing Ethereum Dapps and Ethereum based web services.
+
 <br />
 
 <hr />
