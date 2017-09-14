@@ -1,12 +1,12 @@
 A simple Yes/No voting smart contract. Can be used to display the number of likes and dislikes on your web page.
 
-The Lurve contract is deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code).
+The main Lurve contract is deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code).
 
-Vote No by sending a 0 or non-0 Ropsten ETH transaction to [0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd](https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd).
+Vote No by sending a 0 or non-0 Ropsten ETH transaction to the No LurveOption contract at [0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd](https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd).
 
-Vote Yes by sending a 0 or non-0 Ropsten ETH transaction to [0x81f1cbd46757fcfb86d00006796d44d419485cae](https://ropsten.etherscan.io/address/0x81f1cbd46757fcfb86d00006796d44d419485cae).
+Vote Yes by sending a 0 or non-0 Ropsten ETH transaction to the Yes LurveOption contract at [0x81f1cbd46757fcfb86d00006796d44d419485cae](https://ropsten.etherscan.io/address/0x81f1cbd46757fcfb86d00006796d44d419485cae).
 
-Application Binary Interface
+Application Binary Interface for the main Lurve contract deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code):
 
 > [{"constant":true,"inputs":[],"name":"yesNo","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurve","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[{"name":"_lurve","type":"address"},{"name":"_yesNo","type":"uint256"}],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"payable":true,"stateMutability":"payable","type":"fallback"}]
 
