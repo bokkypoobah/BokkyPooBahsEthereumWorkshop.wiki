@@ -77,6 +77,11 @@ Update `/etc/hosts` and `/etc/hostname` to make the change above survive reboots
     $ cat /etc/hostname
     ethvoter
 
+Backup user passwords and groups, just because it took so long to setup.
+    $ tar cjvf user_state.tar.bz2 /etc/group /etc/shadow /etc/gshadow /etc/passwd
+    $ # scp it off to somewhere that's not this server
+    $ scp user_state.tar.bz2 USER@remote_server:.
+
 Disable `root` login
 
     $ sudo vi /etc/ssh/sshd_config
