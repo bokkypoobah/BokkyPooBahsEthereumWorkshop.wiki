@@ -11,6 +11,9 @@ Ethereum Australia Dev Swamp invite link [https://t.me/joinchat/Ep-XOg7FABl_7cIy
 * [Set Up Virtual Server](#set-up-virtual-server)
   * [Users](#users)
 * [Set Up The Parity Node](#set-up-the-parity-node)
+  * [Set Up The Parity Binaries](#set-up-the-parity-binaries)
+  * [Set Up The Parity Service](#set-up-the-parity-service)
+  * [Control The Parity Service](#control-the-partiy-service)
 
 <br />
 
