@@ -115,3 +115,39 @@ From [https://github.com/ethereum/go-ethereum/wiki/Installation-Instructions-for
     /usr/bin/geth
 
 <br />
+
+### Use The Geth JavaScript Console
+
+    geth attach rpc:http://localhost:8545
+
+```javascript
+> eth.syncing
+false
+> eth.blockNumber
+4272289
+> eth.getBlock("latest")
+{
+  author: "0x829bd824b016326a401d083b33d092293333a830",
+  difficulty: 2288477945824471,
+  extraData: "0xe4b883e5bda9e7a59ee4bb99e9b1bc",
+  gasLimit: 6738666,
+  gasUsed: 4148659,
+  hash: "0x5fe0743e95339fbcb5df38f6b9b5178508b08aee9787559918f7e0a1092e90b3",
+  logsBloom: "0x2140...4000",
+  miner: "0x829bd824b016326a401d083b33d092293333a830",
+  mixHash: "0x0cfd9216c0174a9991a0bcc6186f1cf2f1a6711e015b55873bd1a159a7a27f51",
+  nonce: "0x4306bf140450c273",
+  number: 4272289,
+  parentHash: "0x8bd3d9d2fedac89b413010f7211770c72adbab2d42df14e5afb4573e4a70755e",
+  receiptsRoot: "0xc947de7603468b520c5da43780cd0f70bdfad63a1b2bbaa67321ebd7b4a32793",
+  sealFields: ["0xa00cfd9216c0174a9991a0bcc6186f1cf2f1a6711e015b55873bd1a159a7a27f51", "0x884306bf140450c273"],
+  sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+  size: 19088,
+  stateRoot: "0xa6a684968f1cea57435cfab9ccd4c5004928bf5c8738b7557a09ecf30819eb0b",
+  timestamp: 1505373561,
+  totalDifficulty: 927392860016645793913,
+  transactions: ["0x9c9370a5edd5d448f21f2d870cb3202505fda016a94325def3bc6204a2f36c90", "0x250c25860a681b286ac2c6f55ffd19a851fddefbefcf1aa5d7bb36a286d2f536", "0xe747a0e320df4b5e5616ca6e547ff425520cf9b6c7bacb8776580800106df727", ..., "0x8923499cf9abe9f46696cbc89cadb2f7ee561c1feaff5f125c3ca757636e2c86"],
+  transactionsRoot: "0x291f1259aa7970b9194cfc922ec508d6370195899d217813f01c91c25e26f4a7",
+  uncles: []
+}
+```
