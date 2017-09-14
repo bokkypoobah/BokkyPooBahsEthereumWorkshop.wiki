@@ -1,5 +1,7 @@
 A simple Yes/No voting smart contract. Can be used to display the number of likes and dislikes on your web page.
 
+<br />
+
 ## How It Works
 
 The Lurve smart contract will create two addresses.
