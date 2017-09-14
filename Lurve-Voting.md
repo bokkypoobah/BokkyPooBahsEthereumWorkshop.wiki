@@ -1,5 +1,11 @@
 A simple Yes/No voting smart contract. Can be used to display the number of likes and dislikes on your web page.
 
+The Lurve contract is deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code).
+
+Vote No by sending a 0 or non-0 Ropsten ETH transaction to [0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd](https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd).
+
+Vote Yes by sending a 0 or non-0 Ropsten ETH transaction to [0x81f1cbd46757fcfb86d00006796d44d419485cae](https://ropsten.etherscan.io/address/0x81f1cbd46757fcfb86d00006796d44d419485cae).
+
 <br />
 
 ## How It Works
