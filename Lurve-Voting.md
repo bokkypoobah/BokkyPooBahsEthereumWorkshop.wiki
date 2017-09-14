@@ -1,3 +1,7 @@
+A simple Yes/No voting smart contract. Can be used to display the number of likes and dislikes on your web page.
+
+## How It Works
+
 The Lurve smart contract will create two addresses.
 
 Users can send a zero value or non-zero value transaction to either of the two addresses. And non-zero value will
@@ -7,6 +11,9 @@ Sending the transaction to the first address will register a vote of **No** and 
 
 Each account can only vote once, either a **No** or **Yes**.
 
+<br />
+
+## Smart Contract
 
 ```javascript
 pragma solidity ^0.4.15;
