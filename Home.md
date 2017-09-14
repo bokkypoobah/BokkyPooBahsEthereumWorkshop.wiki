@@ -79,6 +79,7 @@ Update `/etc/hosts` and `/etc/hostname` to make the change above survive reboots
 
 Backup user passwords and groups, just because it took so long to setup.
 
+    # usually you wouldn't do this as this sensitive data, another source of leaks
     $ tar cjvf user_state.tar.bz2 /etc/group /etc/shadow /etc/gshadow /etc/passwd
     # scp it off to somewhere that's not this server
     $ scp user_state.tar.bz2 USER@remote_server:.
