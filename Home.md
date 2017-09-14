@@ -11,7 +11,7 @@ NOTE: This is not a highly secured environment, but more a sandbox for developin
 ## Table Of Contents
 
 * [Set Up Virtual Server](#set-up-virtual-server)
-  * [Users](#users)
+  * [Set Up Users](#set-up-users)
 * [Set Up The Parity Node](#set-up-the-parity-node)
   * [Set Up The Parity Binaries](#set-up-the-parity-binaries)
   * [Set Up The Parity Service](#set-up-the-parity-service)
@@ -28,7 +28,7 @@ NOTE: This is not a highly secured environment, but more a sandbox for developin
 
 <br />
 
-### Users
+### Set Up Users
 
 * The host is created with a root user account
 * The root user can then set up additional non-root user accounts using the commands:
