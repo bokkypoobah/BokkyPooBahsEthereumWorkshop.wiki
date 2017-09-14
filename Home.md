@@ -51,7 +51,7 @@ From https://github.com/paritytech/parity/releases, download the Linux x86_64 .d
 
 ### Set Up The Parity Service
 
-We will use the systemd service framework
+We will use the [systemd](https://wiki.debian.org/systemd) service framework
 
     $ vi /etc/systemd/system/parity.service
     [Unit]
