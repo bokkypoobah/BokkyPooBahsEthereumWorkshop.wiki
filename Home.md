@@ -10,4 +10,11 @@ Welcome to the EthVoter wiki!
 ## Users
 
 * The host is created with a root user account
-* The root user can then set up additional non-root user accounts
+* The root user can then set up additional non-root user accounts using the commands:
+
+      # Sets up the user's account
+      adduser {username}
+      # Provide the user with `sudo` execute-action-as-superuser access
+      usermod -aG sudo {username}
+      # Provide the user with admin access, e.g. tail -f /var/log/syslog
+      sudo usermod -aG adm {username}
