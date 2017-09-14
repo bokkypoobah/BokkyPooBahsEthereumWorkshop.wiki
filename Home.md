@@ -6,6 +6,10 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
 
 We will start with the Ethereum Ropsten test network - see [If you need some Ropsten Testnet ethers...](https://www.reddit.com/r/ethdev/comments/61zdn8/if_you_need_some_ropsten_testnet_ethers/) for details on connecting to the Ropsten network, and/or to get some Ropsten testnet ethers.
 
+Voting Systems:
+
+* [Lurve Voting](Lurve-Voting)
+
 <br />
 
 <hr />
