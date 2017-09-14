@@ -27,6 +27,11 @@ Any ethers sent with the transaction will be returned back to the user's account
 ```javascript
 pragma solidity ^0.4.15;
 
+// -----------------------------------------------------------------------------
+// See https://github.com/bokkypoobah/EthVoter
+// 
+// The MIT Licence 2017
+// -----------------------------------------------------------------------------
 contract LurveOption {
     Lurve public lurve;
     uint public yesNo;
