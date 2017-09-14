@@ -144,6 +144,62 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
 
 <br />
 
+### Temporarily Run Parity With The Personal API Enabled
+
+In order to send transactions from this Parity node, the **personal** API has to be enabled. We will leave the
+personal API off by default for this node to reduce the security risk.
+
+#### To Run Parity With The Personal API Enabled
+
+* Stop the system Parity service
+
+      $ sudo systemctl stop parity
+
+* Switch to the `parity` user
+
+      sudo su -
+      {enter your password}
+      
+      root@ethvoter:~# su - parity
+      parity@ethvoter:~$ 
+
+* Start Parity with the **personal** API:
+
+      parity@ethvoter:~$ parity --chain ropsten --jsonrpc-port 8545  --jsonrpc-apis "web3,eth,net,parity,traces,rpc,personal"
+
+* In a separate window, run `geth` and note that the **personal** module is enabled:
+
+      $ geth attach rpc:http://localhost:8545
+      ...
+       modules: eth:1.0 net:1.0 parity:1.0 personal:1.0 rpc:1.0 traces:1.0 web3:1.0
+      ...
+
+* To create a new account (once off):
+
+      > personal.newAccount("{password}")
+      "0x74ed6eb23c21403d7a00bf388a2ec691b98ba8ed"
+      > eth.accounts
+      ["0x74ed6eb23c21403d7a00bf388a2ec691b98ba8ed"]
+
+* In between, I've transferred 200 RtETH to the new account
+
+      > web3.fromWei(eth.getBalance(eth.accounts[0]), "ether")
+      200
+
+* To unlock the main account:
+
+      > personal.unlockAccount(eth.accounts[0], "{password}")
+      true
+
+* Exit `geth` with `Control-D`
+
+* Back in the window where you manually started Parity, type Control-C to terminate Parity, then start the Parity
+  system service
+
+      $ sudo systemctl stop parity
+
+<br />
+
 <hr />
 
 ## Set Up The Go Ethereum Environment
