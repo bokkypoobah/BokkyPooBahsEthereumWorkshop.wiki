@@ -12,6 +12,7 @@ We will start with the Ethereum Ropsten test network - see [If you need some Rop
 
 ## Table Of Contents
 
+* [TODO](#todo)
 * [Set Up Virtual Server](#set-up-virtual-server)
   * [Set Up Users](#set-up-users)
   * [Set Up Apache](#set-up-apache)
@@ -23,6 +24,16 @@ We will start with the Ethereum Ropsten test network - see [If you need some Rop
 * [Set Up The Go Ethereum Environment](#set-up-the-go-ethereum-environment)
   * [Set Up The Geth Binaries](#set-up-the-geth-binaries)
   * [Use The Geth JavaScript Console](#use-the-geth-javascript-console)
+
+<br />
+
+<hr />
+
+## TODO
+
+* Set up firewall
+* SSL certificates
+* Build different voting implementations
 
 <br />
 
