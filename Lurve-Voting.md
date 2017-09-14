@@ -6,12 +6,13 @@ A simple Yes/No voting smart contract. Can be used to display the number of like
 
 The Lurve smart contract will create two addresses.
 
-Users can send a zero value or non-zero value transaction to either of the two addresses. And non-zero value will
-be returned to the user.
+Users send a transaction to either of the two addresses.
 
 Sending the transaction to the first address will register a vote of **No** and sending the transaction to the second address will register a vote of **Yes**.
 
 Each account can only vote once, either a **No** or **Yes**.
+
+Any ethers sent with the transaction will be returned back to the user's account.
 
 <br />
 
