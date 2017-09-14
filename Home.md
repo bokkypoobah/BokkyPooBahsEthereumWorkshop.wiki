@@ -12,6 +12,7 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
 
 * [Set Up Virtual Server](#set-up-virtual-server)
   * [Set Up Users](#set-up-users)
+  * [Other Virtual Server Housekeeping Tasks](#other-virtual-server-housekeeping-tasks)
 * [Set Up The Parity Node](#set-up-the-parity-node)
   * [Set Up The Parity Binaries](#set-up-the-parity-binaries)
   * [Set Up The Parity Service](#set-up-the-parity-service)
@@ -54,6 +55,23 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
 You can now browse [http://ethvoter.thedao.fund/](http://ethvoter.thedao.fund/).
 
 The webpages can be customised on the virtual server in the directory `/var/www/html/`.
+
+<br />
+
+### Other Virtual Server Housekeeping Tasks
+
+    # Set hostname to "ethvoter"
+    sudo hostname ethvoter
+
+Update `/etc/hosts` and `/etc/hostname` to make the change above survive reboots
+
+    $ cat /etc/hosts
+    127.0.0.1	localhost
+    127.0.1.1	ethvoter.members.linode.com	ethvoter
+    ...
+
+    $ cat /etc/hostname
+    ethvoter
 
 <br />
 
