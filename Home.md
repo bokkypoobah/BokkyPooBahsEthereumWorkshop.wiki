@@ -81,6 +81,9 @@ Disable `root` login
     PermitRootLogin no
     ...
 
+    # Reload sshd daemon for the new settings to take effect
+    $ sudo systemctl reload sshd
+
 <br />
 
 <hr />
