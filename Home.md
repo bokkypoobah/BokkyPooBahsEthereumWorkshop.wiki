@@ -18,6 +18,7 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
   * [Control The Parity Service](#control-the-partiy-service)
 * [Set Up The Go Ethereum Environment](#set-up-the-go-ethereum-environment)
   * [Set Up The Geth Binaries](#set-up-the-geth-binaries)
+  * [Use The Geth JavaScript Console](#use-the-geth-javascript-console)
 
 <br />
 
@@ -46,11 +47,23 @@ NOTE: This is not a set up for a highly secured environment, but more a sandbox 
 
 <br />
 
+### Set Up Apache
+
+    sudo apt-get -y install apache2
+
+You can now browse [http://ethvoter.thedao.fund/](http://ethvoter.thedao.fund/).
+
+The webpages can be customised on the virtual server in the directory `/var/www/html/`.
+
+<br />
+
 <hr />
 
 ## Set Up The Parity Node
 
 We will be using the Parity node software to set up a connection to the Ethereum blockchain.
+
+<br />
 
 ### Set Up The Parity Binaries
 
@@ -101,6 +114,8 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
 ## Set Up The Go Ethereum Environment
 
 We will be using Go Ethereum (`geth`) as a command line JavaScript console.
+
+<br />
 
 ### Set Up The Geth Binaries
 
