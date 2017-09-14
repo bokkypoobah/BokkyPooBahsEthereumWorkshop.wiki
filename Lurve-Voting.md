@@ -16,6 +16,12 @@ Any ethers sent with the transaction will be returned back to the user's account
 
 <br />
 
+## Notes
+
+* The `yesNo` flag is a `uint` so you can extend it to multiple states instead of just a Yes/No. Otherwise it can be replaced by `bool`.
+
+<br />
+
 ## Smart Contract
 
 ```javascript
@@ -43,7 +49,9 @@ contract Lurve {
     uint public noCount;
     uint public yesCount;
     
-    mapping(address => bool) seen;
+    mapping(address => bool) public seen;
+    
+    event LurveIt(address indexed addr, uint yesNo);
     
     function Lurve() {
         lurveNo = new LurveOption(this, 0);
@@ -58,6 +66,7 @@ contract Lurve {
         } else {
             yesCount++;
         }
+        LurveIt(addr, yesNo);
     }
 }
 ```
