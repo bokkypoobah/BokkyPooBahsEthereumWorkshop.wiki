@@ -1,0 +1,53 @@
+The Lurve smart contract will create two addresses.
+
+Users can send a zero value or non-zero value transaction to either of the two addresses. And non-zero value will
+be returned to the user.
+
+Sending the transaction to the first address will register a vote of **No** and sending the transaction to the second address will register a vote of **Yes**.
+
+Each account can only vote once, either a **No** or **Yes**.
+
+
+```javascript
+pragma solidity ^0.4.15;
+
+contract LurveOption {
+    Lurve public lurve;
+    uint public yesNo;
+    
+    function LurveOption(Lurve _lurve, uint _yesNo) {
+        lurve = _lurve;
+        yesNo = _yesNo;
+    }
+    
+    function () payable {
+        lurve.registerLurve(msg.sender, yesNo);
+        msg.sender.transfer(msg.value);
+    }
+}
+
+contract Lurve {
+    LurveOption public lurveNo;
+    LurveOption public lurveYes;
+    
+    uint public noCount;
+    uint public yesCount;
+    
+    mapping(address => bool) seen;
+    
+    function Lurve() {
+        lurveNo = new LurveOption(this, 0);
+        lurveYes = new LurveOption(this, 1);
+    }
+    
+    function registerLurve(address addr, uint yesNo) {
+        require(!seen[addr]);
+        seen[addr] = true;
+        if (yesNo == 0) {
+            noCount++;
+        } else {
+            yesCount++;
+        }
+    }
+}
+```
