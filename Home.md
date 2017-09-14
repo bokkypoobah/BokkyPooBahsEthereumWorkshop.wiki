@@ -1,5 +1,11 @@
 Welcome to the EthVoter wiki!
 
+Ethereum Australia Dev Swamp invite link [https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA](https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA)
+
+<br />
+
+<hr />
+
 ## Table Of Contents
 
 * [Set Up Virtual Server](#set-up-virtual-server)
