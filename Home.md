@@ -1,5 +1,15 @@
 Welcome to the EthVoter wiki!
 
+## Table Of Contents
+
+* [Set Up Virtual Server](#set-up-virtual-server)
+  * [Users](#users)
+* [Set Up The Parity Node](#set-up-the-parity-node)
+
+<br />
+
+<hr />
+
 ## Set Up Virtual Server
 
 * Hosted on `172.104.5.185`, this is a [Linode 2GB](https://www.linode.com/pricing) plan costing USD 10 per month for a 2Gb RAM 30Gb storage server.
@@ -7,7 +17,7 @@ Welcome to the EthVoter wiki!
 
 <br />
 
-## Users
+### Users
 
 * The host is created with a root user account
 * The root user can then set up additional non-root user accounts using the commands:
@@ -25,4 +35,4 @@ Welcome to the EthVoter wiki!
 
 <hr />
 
-## Setting Up The Parity Node
+## Set Up The Parity Node
