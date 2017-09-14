@@ -2,7 +2,7 @@ Welcome to the EthVoter wiki!
 
 Ethereum Australia Dev Swamp invite link [https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA](https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA)
 
-NOTE: This is not a highly secured environment, but more a sandbox for developing Ethereum Dapps and Ethereum based web services.
+NOTE: This is not a set up for a highly secured environment, but more a sandbox for developing Ethereum Dapps and Ethereum based web services.
 
 <br />
 
@@ -48,6 +48,8 @@ NOTE: This is not a highly secured environment, but more a sandbox for developin
 
 ## Set Up The Parity Node
 
+We will be using the Parity node software to set up a connection to the Ethereum blockchain.
+
 ### Set Up The Parity Binaries
 
 From https://github.com/paritytech/parity/releases, download the Linux x86_64 .deb file. For example:
@@ -89,4 +91,12 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
     sudo journalctl -u parity
     # Tail log
     sudo journalctl -f -u parity
+
+<br />
+
+<hr />
+
+## Set Up Go Ethereum Environment
+
+We will be using Go Ethereum (`geth`) as a command line JavaScript console.
 
