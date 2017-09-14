@@ -121,7 +121,10 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
     Type=simple
     User={your username}
     Restart=always
-    ExecStart=/usr/bin/parity --warp --port 30303 --jsonrpc-port 8545 --no-dapps --no-ui
+    # Mainnet
+    # ExecStart=/usr/bin/parity --warp --port 30303 --jsonrpc-port 8545 --no-dapps --no-ui
+    # Ropsten
+    ExecStart=/usr/bin/parity --chain ropsten --warp --port 30303 --jsonrpc-port 8545 --no-dapps --no-ui
 
     [Install]
     WantedBy=default.target
