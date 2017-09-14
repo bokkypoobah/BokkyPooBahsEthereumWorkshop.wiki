@@ -18,3 +18,11 @@ Welcome to the EthVoter wiki!
       usermod -aG sudo {username}
       # Provide the user with admin access, e.g. tail -f /var/log/syslog
       sudo usermod -aG adm {username}
+* The user can then log in using `ssh {username}@ethvoter.thedao.fund`
+* The user can change their password using the command `passwd`
+
+<br />
+
+<hr />
+
+## Setting Up The Parity Node
