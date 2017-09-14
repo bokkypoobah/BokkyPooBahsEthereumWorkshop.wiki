@@ -96,11 +96,12 @@ Disable `root` login
 
 Killing processes
     
-    If process doesn't quite work as expected and you would like to kill it use kill/pkill
-    use ps -ef or some equivalent to see what processes are still running or if you kill was succesful
+    If process doesn't shutdown as expected, kill it with pkill
+    use ps -ef or some equivalent to see what processes are still running
     $ pkill 'program name'
     $ ps -ef | grep 'program name'
-    If the program doesn't die or will not exit then use pkill -9, don't use -9 unless you have to as it doesn't give programs a chance to do internal cleanup and safe shutdown.
+    If the program doesn't die or will not exit then use pkill -9
+    Don't use -9 unless necessary, it doesn't give programs a chance to do internal cleanup.
 
 <br />
 
