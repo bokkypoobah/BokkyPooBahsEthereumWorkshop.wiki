@@ -4,6 +4,8 @@ Ethereum Australia Dev Swamp invite link [https://t.me/joinchat/Ep-XOg7FABl_7cIy
 
 NOTE: This is not a set up for a highly secured environment, but more a sandbox for developing Ethereum Dapps and Ethereum based web services.
 
+We will start with the Ethereum Ropsten test network - see [If you need some Ropsten Testnet ethers...](https://www.reddit.com/r/ethdev/comments/61zdn8/if_you_need_some_ropsten_testnet_ethers/) for details on connecting to the Ropsten network, and/or to get some Ropsten testnet ethers.
+
 <br />
 
 <hr />
