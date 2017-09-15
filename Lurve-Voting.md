@@ -1,18 +1,18 @@
 A simple Yes/No voting smart contract. Can be used to display the number of likes and dislikes on your web page.
 
-The main Lurve contract is deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code) in block [1673487](https://ropsten.etherscan.io/block/1673487).
+The main bug-fixed Lurve contract is deployed to Ropsten at [0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421](https://ropsten.etherscan.io/address/0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421#code) in block [1673487](https://ropsten.etherscan.io/block/1673487).
 
 #### Question - Do you love the Lurve Voting contract?
 
-* Vote **No** by sending a 0 or non-0 Ropsten ETH transaction to the No LurveOption contract at [0x81f1cbd46757fcfb86d00006796d44d419485cae](https://ropsten.etherscan.io/address/0x81f1cbd46757fcfb86d00006796d44d419485cae).
+* Vote **Yes** by sending a 0 or non-0 Ropsten ETH transaction to the Yes LurveOption contract at [0xb3134f8709b8f5763c0c755517fd0403fc2e1367](https://ropsten.etherscan.io/address/0xb3134f8709b8f5763c0c755517fd0403fc2e1367).
 
-* Vote **Yes** by sending a 0 or non-0 Ropsten ETH transaction to the Yes LurveOption contract at [0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd](https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd).
+* Vote **No** by sending a 0 or non-0 Ropsten ETH transaction to the No LurveOption contract at [0x26742b34ea5885d1f42757b16b10dd3531df2d41](https://ropsten.etherscan.io/address/0x26742b34ea5885d1f42757b16b10dd3531df2d41).
 
 View the results at [http://ethvoter.thedao.fund/lurve/](http://ethvoter.thedao.fund/lurve/).
 
-You can view the smart contract results at the main Lurve contract at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#readContract).
+You can view the smart contract results at the main Lurve contract at [0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421](https://ropsten.etherscan.io/address/0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421#readContract).
 
-The Application Binary Interface for the main Lurve contract deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code):
+The Application Binary Interface for the main Lurve contract deployed to Ropsten at [0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421](https://ropsten.etherscan.io/address/0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421#code):
 
 > [{"constant":true,"inputs":[],"name":"lurveYes","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"yesCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"seen","outputs":[{"name":"","type":"bool"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"addr","type":"address"},{"name":"yesNo","type":"uint256"}],"name":"registerLurve","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[],"name":"noCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurveNo","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"anonymous":false,"inputs":[{"indexed":true,"name":"addr","type":"address"},{"indexed":false,"name":"yesNo","type":"uint256"}],"name":"LurveIt","type":"event"}]
 
@@ -40,13 +40,17 @@ Any ethers sent with the transaction will be returned back to the user's account
 
 ## Smart Contract
 
+**NOTE**: There is a vulnerability in the code below. Can you spot it?
+
 From [Lurve.sol](../blob/master/contracts/Lurve.sol):
 
 ```javascript
-pragma solidity ^0.4.15;
+pragma solidity ^0.4.16;
 
 // -----------------------------------------------------------------------------
 // See https://github.com/bokkypoobah/EthVoter
+//
+// Version 0.91
 // 
 // The MIT Licence 2017
 // -----------------------------------------------------------------------------
@@ -95,6 +99,8 @@ contract Lurve {
     }
     
     function registerLurve(address addr, uint yesNo) {
+        // Only allow lurveNo and lurveYes to call this function
+        require(msg.sender == address(lurveNo) || msg.sender == address(lurveYes));
         // Only allow each address to vote once
         require(!seen[addr]);
         // Register the address that is voting
@@ -122,7 +128,7 @@ I created `/home/bokky/Lurve/getLurve.sh` with the following contents:
 
 geth attach rpc:http://localhost:8545 << EOF | grep "RESULT: " | sed "s/RESULT: //"
 
-var lurveAddress="0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e";
+var lurveAddress="0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421";
 var lurveAbi=[{"constant":true,"inputs":[],"name":"lurveYes","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"yesCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"seen","outputs":[{"name":"","type":"bool"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"addr","type":"address"},{"name":"yesNo","type":"uint256"}],"name":"registerLurve","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[],"name":"noCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurveNo","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"anonymous":false,"inputs":[{"indexed":true,"name":"addr","type":"address"},{"indexed":false,"name":"yesNo","type":"uint256"}],"name":"LurveIt","type":"event"}];
 var lurveBlockNumber=1673487;
 
@@ -177,14 +183,14 @@ console.log("RESULT:     <title>The Lurve Page</title>");
 console.log("RESULT:   </head>");
 console.log("RESULT:   <body>");
 console.log("RESULT:     <h2>The Lurve Page</h2>");
-console.log("RESULT:     <p>Send a 0 (or non-0) Ropsten Testnet ETH transaction to <a href='https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd'>0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd</a
+console.log("RESULT:     <p>Send a 0 (or non-0) Ropsten Testnet ETH transaction to <a href='https://ropsten.etherscan.io/address/0xb3134f8709b8f5763c0c755517fd0403fc2e1367'>0xb3134f8709b8f5763c0c755517fd0403fc2e1367</a
 > if you lurve this page</p>");
-console.log("RESULT:     <p>Send a 0 (or non-0) Ropsten Testnet ETH transaction to <a href='https://ropsten.etherscan.io/address/0x81f1cbd46757fcfb86d00006796d44d419485cae'>0x81f1cbd46757fcfb86d00006796d44d419485cae</a
+console.log("RESULT:     <p>Send a 0 (or non-0) Ropsten Testnet ETH transaction to <a href='https://ropsten.etherscan.io/address/0x26742b34ea5885d1f42757b16b10dd3531df2d41'>0x26742b34ea5885d1f42757b16b10dd3531df2d41</a
 > if you don't lurve this page</p>");
 console.log("RESULT:     <br />");
 console.log("RESULT:     <h2>Statistics</h2>");
 
-var lurveAddress="0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e";
+var lurveAddress="0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421";
 var lurveAbi=[{"constant":true,"inputs":[],"name":"lurveYes","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"yesCount","outputs"
 :[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"seen","outputs":[{"name":"","type":"bool"}],"payable":false,"
 stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"addr","type":"address"},{"name":"yesNo","type":"uint256"}],"name":"registerLurve","outputs":[],"payable":false,"stateMutability":"nonpayab
@@ -202,6 +208,7 @@ console.log("RESULT:       <p>No votes=" + lurve.noCount() + " (" + lurve.noCoun
 console.log("RESULT:       <br />");
 
 console.log("RESULT:     <h2>Votes</h2>");
+console.log("RESULT:     <p>Statistics collected at <a href='https://ropsten.etherscan.io/address/0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421#readContract'>0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421</a></p>");
 var lurveEvents = lurve.LurveIt({}, { fromBlock: lurveBlockNumber, toBlock: "latest" });
 var i = 0;
 lurveEvents.watch(function (error, result) {
