@@ -8,11 +8,13 @@ The main Lurve contract is deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765c
 
 * Vote **Yes** by sending a 0 or non-0 Ropsten ETH transaction to the Yes LurveOption contract at [0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd](https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd).
 
-You can view the results at the main Lurve contract at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#readContract).
+View the results at [http://ethvoter.thedao.fund/lurve/](http://ethvoter.thedao.fund/lurve/).
+
+You can view the smart contract results at the main Lurve contract at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#readContract).
 
 The Application Binary Interface for the main Lurve contract deployed to Ropsten at [0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e](https://ropsten.etherscan.io/address/0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e#code):
 
-> [{"constant":true,"inputs":[],"name":"yesNo","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurve","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[{"name":"_lurve","type":"address"},{"name":"_yesNo","type":"uint256"}],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"payable":true,"stateMutability":"payable","type":"fallback"}]
+> [{"constant":true,"inputs":[],"name":"lurveYes","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"yesCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"seen","outputs":[{"name":"","type":"bool"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"addr","type":"address"},{"name":"yesNo","type":"uint256"}],"name":"registerLurve","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[],"name":"noCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurveNo","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"anonymous":false,"inputs":[{"indexed":true,"name":"addr","type":"address"},{"indexed":false,"name":"yesNo","type":"uint256"}],"name":"LurveIt","type":"event"}]
 
 <br />
 
@@ -108,3 +110,132 @@ contract Lurve {
     }
 }
 ```
+
+<br />
+
+## Script To Extract Data
+
+I created `/home/bokky/Lurve/getLurve.sh` with the following contents:
+
+```
+#!/bin/sh
+
+geth attach rpc:http://localhost:8545 << EOF | grep "RESULT: " | sed "s/RESULT: //"
+
+var lurveAddress="0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e";
+var lurveAbi=[{"constant":true,"inputs":[],"name":"lurveYes","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"yesCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"seen","outputs":[{"name":"","type":"bool"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"addr","type":"address"},{"name":"yesNo","type":"uint256"}],"name":"registerLurve","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[],"name":"noCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurveNo","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"anonymous":false,"inputs":[{"indexed":true,"name":"addr","type":"address"},{"indexed":false,"name":"yesNo","type":"uint256"}],"name":"LurveIt","type":"event"}];
+var lurveBlockNumber=1673487;
+
+var lurve=web3.eth.contract(lurveAbi).at(lurveAddress);
+
+console.log("RESULT: noCount=" + lurve.noCount());
+console.log("RESULT: yesCount=" + lurve.yesCount());
+
+var lurveEvents = lurve.LurveIt({}, { fromBlock: lurveBlockNumber, toBlock: "latest" });
+var i = 0;
+lurveEvents.watch(function (error, result) {
+  console.log("RESULT: LurveIt " + i++ + " #" + result.blockNumber + ": addr=" + result.args.addr + " yesNo=" + result.args.yesNo);
+});
+lurveEvents.stopWatching();
+
+EOF
+```
+
+I set the executable permission for this script using the command:
+
+    chmod 700 /home/bokky/Lurve/getLurve.sh
+
+Sample output:
+
+```
+$ ./getLurve.sh 
+noCount=1
+yesCount=2
+LurveIt 0 #1673566: addr=0x0052d07bb447273181412197b1057d9a805edca4 yesNo=0
+LurveIt 1 #1674428: addr=0xd9d72d466637e8408bb3b17d3ff6db02e8bebf27 yesNo=1
+LurveIt 2 #1675069: addr=0x4aac1b2a1c2fee71a896e4b32b8fb3ab5a37562f yesNo=1
+```
+
+<br />
+
+## Lurve Web Page Generator
+
+### Script To Generate Web Page
+
+I created `/home/bokky/Lurve/genLurveHTML.sh` with the following contents:
+
+```
+#!/bin/sh
+
+HTMLFILE=/var/www/html/lurve/index.html
+
+geth attach rpc:http://localhost:8545 << EOF | grep "RESULT: " | sed "s/RESULT: //" > $HTMLFILE
+
+console.log("RESULT: <html>");
+console.log("RESULT:   <head>");
+console.log("RESULT:     <title>The Lurve Page</title>");
+console.log("RESULT:   </head>");
+console.log("RESULT:   <body>");
+console.log("RESULT:     <h2>The Lurve Page</h2>");
+console.log("RESULT:     <p>Send a 0 (or non-0) Ropsten Testnet ETH transaction to <a href='https://ropsten.etherscan.io/address/0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd'>0x2626f5433eaac1fb6c8b018f1dd2f190afac5ecd</a
+> if you lurve this page</p>");
+console.log("RESULT:     <p>Send a 0 (or non-0) Ropsten Testnet ETH transaction to <a href='https://ropsten.etherscan.io/address/0x81f1cbd46757fcfb86d00006796d44d419485cae'>0x81f1cbd46757fcfb86d00006796d44d419485cae</a
+> if you don't lurve this page</p>");
+console.log("RESULT:     <br />");
+console.log("RESULT:     <h2>Statistics</h2>");
+
+var lurveAddress="0xf6b27a4d625c997eebe8f48765cac6fda74bbf9e";
+var lurveAbi=[{"constant":true,"inputs":[],"name":"lurveYes","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"yesCount","outputs"
+:[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"seen","outputs":[{"name":"","type":"bool"}],"payable":false,"
+stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"addr","type":"address"},{"name":"yesNo","type":"uint256"}],"name":"registerLurve","outputs":[],"payable":false,"stateMutability":"nonpayab
+le","type":"function"},{"constant":true,"inputs":[],"name":"noCount","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"lurveNo","o
+utputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"inputs":[],"payable":false,"stateMutability":"nonpayable","type":"constructor"},{"anonymous":false,"inputs":[{"indexe
+d":true,"name":"addr","type":"address"},{"indexed":false,"name":"yesNo","type":"uint256"}],"name":"LurveIt","type":"event"}];
+var lurveBlockNumber=1673487;
+
+var lurve=web3.eth.contract(lurveAbi).at(lurveAddress);
+var total=lurve.noCount().add(lurve.yesCount());
+
+console.log("RESULT:       <p>Total votes=" + total + "</p>");
+console.log("RESULT:       <p>Yes votes=" + lurve.yesCount() + " (" + lurve.yesCount()/total*100 + "%)</p>");
+console.log("RESULT:       <p>No votes=" + lurve.noCount() + " (" + lurve.noCount()/total*100 + "%)</p>");
+console.log("RESULT:       <br />");
+
+console.log("RESULT:     <h2>Votes</h2>");
+var lurveEvents = lurve.LurveIt({}, { fromBlock: lurveBlockNumber, toBlock: "latest" });
+var i = 0;
+lurveEvents.watch(function (error, result) {
+  console.log("RESULT:     <p>LurveIt " + i++ + " #" + result.blockNumber + ": addr=" + result.args.addr + " yesNo=" + result.args.yesNo + 
+    " hash=<a href='https://ropsten.etherscan.io/tx/" + result.transactionHash + "'>" + result.transactionHash + "</a></p>");
+});
+lurveEvents.stopWatching();
+
+console.log("RESULT:       <br />");
+console.log("RESULT:       <p>Further information at <a href='https://github.com/bokkypoobah/EthVoter/wiki/Lurve-Voting'>https://github.com/bokkypoobah/EthVoter/wiki/Lurve-Voting</a></p>");
+console.log("RESULT:       <br />");
+console.log("RESULT:       <p>Page generated " + new Date().toUTCString() + "</p>");
+console.log("RESULT:       <br />");
+console.log("RESULT:       Enjoy. BokkyPooBah 2017");
+console.log("RESULT:   </body>");
+console.log("RESULT: </html>");
+
+EOF
+```
+
+I set the executable permission for this script using the command:
+
+    chmod 700 /home/bokky/Lurve/genLurveHTML.sh
+
+I created the HTML directory using the command:
+
+    sudo mkdir /var/www/html/lurve
+
+I set the ownership of the HTML directory using the command:
+
+    sudo chown bokky:bokky /var/www/html/lurve
+
+The script is scheduled to run every minute by adding the following entry to `crontab -e`:
+
+    # m h  dom mon dow   command
+    * * * * * /home/bokky/Lurve/genLurveHTML.sh
+
