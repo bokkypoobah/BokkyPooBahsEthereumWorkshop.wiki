@@ -24,9 +24,11 @@ Voting Systems:
 * [Set Up The Parity Node](#set-up-the-parity-node)
   * [Set Up The Parity Binaries](#set-up-the-parity-binaries)
   * [Set Up The Parity Service](#set-up-the-parity-service)
-  * [Control The Parity Service](#control-the-partiy-service)
+  * [Control The Parity Service](#control-the-parity-service)
 * [Set Up The Go Ethereum Environment](#set-up-the-go-ethereum-environment)
   * [Set Up The Geth Binaries](#set-up-the-geth-binaries)
+  * [Set Up The Geth Service](#set-up-the-geth-service)
+  * [Control The Geth Service](#control-the-geth-service)
   * [Use The Geth JavaScript Console](#use-the-geth-javascript-console)
 
 <br />
@@ -124,7 +126,8 @@ Killing processes
 
 ## Set Up The Parity Node
 
-We will be using the Parity node software to set up a connection to the Ethereum blockchain.
+NOTE. We were using the Parity node software to set up a connection to the Ethereum blockchain. On Sep 18 2017, the node
+has been switched to using `geth`.
 
 <br />
 
@@ -150,7 +153,7 @@ We will use the [systemd](https://wiki.debian.org/systemd) service framework
     
     [Service]
     Type=simple
-    User={your username}
+    User=parity
     Restart=always
     # Mainnet
     # ExecStart=/usr/bin/parity --warp --port 30303 --jsonrpc-port 8545 --no-dapps --no-ui
@@ -237,6 +240,8 @@ personal API off by default for this node to reduce the security risk.
 
 We will be using Go Ethereum (`geth`) as a command line JavaScript console.
 
+As of Sep 18 2017, this node is running the `geth` service on the Ropsten testnet.
+
 <br />
 
 ### Set Up The Geth Binaries
@@ -250,6 +255,41 @@ From [https://github.com/ethereum/go-ethereum/wiki/Installation-Instructions-for
 
     $ which geth
     /usr/bin/geth
+
+<br />
+
+### Set Up The Geth Service
+
+We will use the [systemd](https://wiki.debian.org/systemd) service framework
+
+    $ vi /etc/systemd/system/parity.service
+    [Unit]
+    Description=Geth
+    
+    [Service]
+    Type=simple
+    User=geth
+    Restart=always
+    # Mainnet
+    # ExecStart=/usr/bin/geth --rpc
+    # Ropsten
+    ExecStart=/usr/bin/geth --testnet --fast --rpc --rpcapi "eth,net,web3,debug,personal" --bootnodes "enode://20c9ad97c081d63397d7b685a412227a40e23c8bdc6688c6f37e97cfbc22d2b4d1db1510d8f61e6a8866ad7f0e17c02b14182d37ea7c3c8b9c2683aeb6b733a1@52.169.14.227:30303,enode://6ce05930c72abc632c58e2e4324f7c7ea478cec0ed4fa2528982cf34483094e9cbc9216e7aa349691242576d552a2a56aaeae426c5303ded677ce455ba1acd9d@13.84.180.240:30303"
+
+    [Install]
+    WantedBy=default.target
+
+<br />
+
+### Control The Geth Service
+
+    # Start service
+    sudo systemctl start geth
+    # Stop service
+    sudo systemctl stop geth
+    # View all logs
+    sudo journalctl -u geth
+    # Tail log
+    sudo journalctl -f -u geth
 
 <br />
 
