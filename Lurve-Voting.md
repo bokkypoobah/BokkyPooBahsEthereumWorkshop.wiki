@@ -8,7 +8,7 @@ The main bug-fixed Lurve contract is deployed to Ropsten at [0xdcb39e9f4b8347ec0
 
 * Vote **No** by sending a 0 or non-0 Ropsten ETH transaction to the No LurveOption contract at [0x26742b34ea5885d1f42757b16b10dd3531df2d41](https://ropsten.etherscan.io/address/0x26742b34ea5885d1f42757b16b10dd3531df2d41).
 
-View the results at [http://ethvoter.thedao.fund/lurve/](http://ethvoter.thedao.fund/lurve/).
+View the results at [https://ethvoter.thedao.fund/lurve/](https://ethvoter.thedao.fund/lurve/) or [http://ethvoter.thedao.fund/lurve/](http://ethvoter.thedao.fund/lurve/).
 
 You can view the smart contract results at the main Lurve contract at [0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421](https://ropsten.etherscan.io/address/0xdcb39e9f4b8347ec08b56a32c0e44b0751e6d421#readContract).
 

@@ -30,6 +30,7 @@ Voting Systems:
   * [Set Up The Geth Service](#set-up-the-geth-service)
   * [Control The Geth Service](#control-the-geth-service)
   * [Use The Geth JavaScript Console](#use-the-geth-javascript-console)
+* [Security Set Up](#security-set-up)
 
 <br />
 
@@ -372,3 +373,17 @@ false
   uncles: []
 }
 ```
+
+<br />
+
+<hr />
+
+## Security set up
+
+See:
+
+* [How To Create a Self-Signed SSL Certificate for Apache in Ubuntu 16.04](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-16-04)
+  Ignore the self-signed SSL certificate in this article as the Let's Encrypt certificate will be installed in the next step
+* [How To Secure Apache with Let's Encrypt on Ubuntu 16.04 ](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
+* [How To Setup a Firewall with UFW on an Ubuntu and Debian Cloud Server](https://www.digitalocean.com/community/tutorials/how-to-setup-a-firewall-with-ufw-on-an-ubuntu-and-debian-cloud-server)
+
