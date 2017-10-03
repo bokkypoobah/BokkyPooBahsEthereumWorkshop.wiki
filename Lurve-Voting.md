@@ -40,8 +40,6 @@ Any ethers sent with the transaction will be returned back to the user's account
 
 ## Smart Contract
 
-**NOTE**: There is a vulnerability in the code below. Can you spot it?
-
 From [Lurve.sol](../blob/master/contracts/Lurve.sol):
 
 ```javascript
