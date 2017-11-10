@@ -1,10 +1,14 @@
-Welcome to the EthVoter wiki!
+Welcome to the BokkyPooBah's Ethereum Workshop wiki!
 
-Ethereum Australia Dev Swamp invite link [https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA](https://t.me/joinchat/Ep-XOg7FABl_7cIy7GcVUA)
+The associated Meetup group is [https://www.meetup.com/BokkyPooBahs-Ethereum-Workshop/](https://www.meetup.com/BokkyPooBahs-Ethereum-Workshop/).
 
-NOTE: This is not a set up for a highly secured environment, but more a sandbox for developing Ethereum Dapps and Ethereum based web services.
+The associated Telegram chat invite link is [https://t.me/joinchat/Ep-XOkwa_uns--L08HhRTw](https://t.me/joinchat/Ep-XOkwa_uns--L08HhRTw).
 
-We will start with the Ethereum Ropsten test network - see [If you need some Ropsten Testnet ethers...](https://www.reddit.com/r/ethdev/comments/61zdn8/if_you_need_some_ropsten_testnet_ethers/) for details on connecting to the Ropsten network, and/or to get some Ropsten testnet ethers.
+There is an associated virtual server we use with this workshop. It is not a highly secured environment, but more of a sandbox for developing
+Ethereum Dapps and Ethereum based web services.
+
+The server is running the `geth` Ethereum node softwre on the Ethereum Ropsten Testnet network. See
+[If you need some Ropsten Testnet ethers...](https://www.reddit.com/r/ethdev/comments/61zdn8/if_you_need_some_ropsten_testnet_ethers/) for details on connecting to the Ropsten network, and/or to get some Ropsten testnet ethers.
 
 Voting Systems:
 
@@ -51,6 +55,7 @@ Voting Systems:
 * Hosted on `172.104.5.185`, this is a [Linode 2GB](https://www.linode.com/pricing) plan costing USD 10 per month for a 2Gb RAM 30Gb storage server.
 * Set up the DNS `ethvoter.thedao.fund` to point to `172.104.5.185`
 * Installed Ubuntu 16.04 LTS Disk
+* Nov 11 2017 Set up DNS `www.EtherDevSwamp.org` to point to `172.104.5.185`
 
 <br />
 
@@ -85,6 +90,8 @@ The webpages can be customised on the virtual server in the directory `/var/www/
     # Set hostname to "ethvoter"
     sudo hostname ethvoter
 
+* Nov 11 2017 BK Renaming from ethvoter to EthDevSwamp
+
 Update `/etc/hosts` and `/etc/hostname` to make the change above survive reboots
 
     $ cat /etc/hosts
@@ -94,6 +101,8 @@ Update `/etc/hosts` and `/etc/hostname` to make the change above survive reboots
 
     $ cat /etc/hostname
     ethvoter
+
+* Nov 11 2017 BK Renaming from ethvoter to EthDevSwamp
 
 Backup user passwords and groups, just because it took so long to setup.
 
@@ -386,4 +395,4 @@ See:
   Ignore the self-signed SSL certificate in this article as the Let's Encrypt certificate will be installed in the next step
 * [How To Secure Apache with Let's Encrypt on Ubuntu 16.04 ](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
 * [How To Setup a Firewall with UFW on an Ubuntu and Debian Cloud Server](https://www.digitalocean.com/community/tutorials/how-to-setup-a-firewall-with-ufw-on-an-ubuntu-and-debian-cloud-server)
-
+* Nov 11 2017 - `# sudo certbot --apache -d ethvoter.thedao.fund -d www.EtherDevSwamp.org -d EtherDevSwamp.org`
