@@ -27,7 +27,8 @@ pragma solidity ^0.4.18;
 // 5. Call MainContract.setSubContract(...) providing the address of your
 //    deployed SubContract
 // 6. Send a 0 or non-0 transaction to your MainContract address and
-//   note down the addresses in the logged event
+//   note down the addresses in the logged event in your MainContract and
+//   SubContract address
 //
 // Enjoy. (c) BokkyPooBah / Bok Consulting Pty Ltd 2017. The MIT Licence.
 // ----------------------------------------------------------------------------
