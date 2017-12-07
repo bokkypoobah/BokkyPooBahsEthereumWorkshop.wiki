@@ -1,3 +1,5 @@
+Exercise to go with [Meetup #20 \[Advance\] Smart Contract Design And Developing Ethereum \(In\)App Wallets](https://www.meetup.com/BokkyPooBahs-Ethereum-Workshop/events/245605766/)
+
 ```javascript
 pragma solidity ^0.4.18;
 
