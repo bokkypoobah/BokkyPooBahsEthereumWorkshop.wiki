@@ -1,0 +1,1 @@
+Exercise to go with [Meetup #21 \[Introduction\] Blockchains & Crypto Safety, And Smart Contracts #1](https://www.meetup.com/BokkyPooBahs-Ethereum-Workshop/events/247425334/)
