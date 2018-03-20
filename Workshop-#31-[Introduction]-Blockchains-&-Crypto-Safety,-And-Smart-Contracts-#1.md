@@ -15,6 +15,7 @@ Exercise to go with [Meetup #21 \[Introduction\] Blockchains & Crypto Safety, An
 * [7 My Simple Token With SafeMath](#7-my-simple-token-with-safemath)
 * [8 Token Contract](#8-token-contract)
 * [9 Crowdsale/Token Contract](#9-crowdsaletoken-contract)
+* [10 Inter-contract Calls](#10-inter-contract-calls)
 
 <br />
 
@@ -100,7 +101,6 @@ Exercise to go with [Meetup #21 \[Introduction\] Blockchains & Crypto Safety, An
   <kbd><img src="https://github.com/bokkypoobah/BokkyPooBahsEthereumWorkshop/blob/master/images/EtherScan-UnderflowTx-20180207-110737.png" /></kbd>
 * View the **Read Smart Contract** in EtherScan and note the underflowed variables
   <kbd><img src="https://github.com/bokkypoobah/BokkyPooBahsEthereumWorkshop/blob/master/images/EtherScan-ReadSmartContract-20180207-110759.png" /></kbd>
-
 
 <br />
 
@@ -978,6 +978,43 @@ contract MyCrowdsale is MyToken {
         // Can only transfer after crowdsale completed
         require(transferable);
         return super.transferFrom(from, to, tokens);
+    }
+}
+```
+
+<br />
+
+<hr />
+
+### 10 Inter-contract Calls
+
+* Deploy contract B in Remix. Copy the address of B and use it in the constructor to deploy contract A
+* Call B.helloB() and you should see your account address logged
+* Call A.helloA() and you should see your account address logged AND the contract A address logged 
+
+```javascript
+pragma solidity ^0.4.19;
+
+contract A {
+    B public contractB;
+
+    event LogItA(address it);
+
+    function A(B _contractB) public {
+        contractB = _contractB;
+    }
+
+    function helloA() public {
+        emit LogItA(msg.sender);
+        contractB.helloB();
+    }
+}
+
+contract B {
+    event LogItB(address it);
+
+    function helloB() public {
+        emit LogItB(msg.sender);    
     }
 }
 ```
