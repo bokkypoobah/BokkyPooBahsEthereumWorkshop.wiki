@@ -170,12 +170,17 @@ To test using POA.network's blockchain, use the following [spec.json](https://gi
   parity --chain /etc/parity/poa_spec.json --reserved-peers /etc/parity/poa_bootnodes.txt --tracing=on --fat-db=on --pruning=archive
   ```
 
-
 <br />
 
 <hr />
 
 ## Blockchain Explorer Setup
+
+Either from source or using Docker.
+
+<br />
+
+### From Source
 
 Install EtherChain-Light
 * Install Node.js and npm - https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04
@@ -245,6 +250,24 @@ Install Go-Ethereum
 
 <br />
 
+### Docker (on MacOS)
+
+Make sure you started your node with those parameters:
+
+```
+/Applications/Parity\ Ethereum.app/Contents/MacOS/parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all ui
+```
+
+Start the Etherchain explorer in Docker with this command:
+
+```
+docker run -p 3000:3000 radek1st/etherchain-light
+```
+
+The explorer should be running on http://localhost:3000
+
+<br />
+
 <hr />
 
 ## Connection To The BokChain PoA Network
@@ -253,9 +276,8 @@ Install Go-Ethereum
 
 Copy the following text and paste it into `bokchain_bootnodes.txt`:
 ```
-enode://09811df632b790f1558945c774f717117883ebbfbe4a96f353917212ae9b6734e0e014c1fecff0804a55e60ab2fd64d8b6d2fd69fa2d41f310f789583e3c03dd@96.126.96.59:30303
-enode://cd18e8110bee77eb8e67f7c60f1722fa04322e57354e08a79fa545a0a402fc92471ac634c936a2e888a87f65a6158ea9cc387ba741854c384d42f99b94726ae5@173.230.151.240:30303
-enode://b183c633c3fe46ad89c65dae0438cee8c8ec413261689d1fdeceb43ec99a5f3d9e6d90ce40af20cba32f00f3ac8126c86759d3dda7f382f2d646cb1b842b5d88@198.58.98.86:30303
+enode://eb9f7cc558e58ac4bbc239f0b835dd8e6fa2a975c342a32156d47ad77dedea225af6402a013ecbe31e9ac99973c7ecf832f9e6111febe7f213b320a51d4c0261@192.155.85.249:30303
+enode://1bac7aa499bcd98bf84b10190cfe91ab1747abcc0b3b8d7878ce08b967c5e4c2334e0e1a382756601186a6b81be7999496f4ba1905a578df54f3d47dab3c67e7@173.255.223.9:30303
 ```
 
 <br />
