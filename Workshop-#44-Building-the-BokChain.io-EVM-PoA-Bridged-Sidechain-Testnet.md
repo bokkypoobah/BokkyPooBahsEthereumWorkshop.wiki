@@ -254,7 +254,7 @@ Install Go-Ethereum
 ### Docker
 Make sure you started your node with those parameters:
 ```
-parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all --jsonrcp-hosts="all" ui
+parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all --jsonrpc-hosts=all ui
 ```
 Note: On MacOs it could be in: `/Applications/Parity\ Ethereum.app/Contents/MacOS/parity`
 
@@ -364,7 +364,7 @@ parity --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt u
 
 ### Explorer
 
-See [http://node1.bokchain.io:3000/](http://node1.bokchain.io:3000/)
+See [http://testnet1.bokchain.io:3000/](http://testnet1.bokchain.io:3000/)
 
 <br />
 
