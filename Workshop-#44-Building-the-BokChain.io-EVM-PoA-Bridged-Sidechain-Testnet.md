@@ -250,20 +250,26 @@ Install Go-Ethereum
 
 <br />
 
-### Docker (on MacOS)
-
+### Docker
 Make sure you started your node with those parameters:
-
 ```
-/Applications/Parity\ Ethereum.app/Contents/MacOS/parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all ui
+parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all ui
 ```
+Note: On MacOs it could be in: `/Applications/Parity\ Ethereum.app/Contents/MacOS/parity`
 
+#### MacOS
 Start the Etherchain explorer in Docker with this command:
 
 ```
-docker run -p 3000:3000 radek1st/etherchain-light
+docker run -p 3000:3000 radek1st/etherchain-light:macos
 ```
+The explorer should be running on http://localhost:3000
 
+#### Linux (not tested yet)
+Start the Etherchain explorer in Docker with this command:
+````
+docker run -p 3000:3000 --network="host" radek1st/etherchain-light:linux
+````
 The explorer should be running on http://localhost:3000
 
 <br />
