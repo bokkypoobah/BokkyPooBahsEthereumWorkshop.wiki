@@ -192,7 +192,8 @@ Install EtherChain-Light
   view nodesource_setup.sh 
   sudo bash nodesource_setup.sh 
   sudo apt-get install nodejs
-  sudo apt-get install npm    
+  sudo apt-get install npm
+  sudo apt-get install build-essential
   ```
 * Install EtherChain Light - https://github.com/gobitfly/etherchain-light
   ```
@@ -253,7 +254,7 @@ Install Go-Ethereum
 ### Docker
 Make sure you started your node with those parameters:
 ```
-parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all ui
+parity --tracing=on --fat-db=on --pruning=archive --chain ./bokchain_specs.json --reserved-peers ./bokchain_bootnodes.txt --force-sealing --jsonrpc-interface=all --jsonrcp-hosts="all" ui
 ```
 Note: On MacOs it could be in: `/Applications/Parity\ Ethereum.app/Contents/MacOS/parity`
 
