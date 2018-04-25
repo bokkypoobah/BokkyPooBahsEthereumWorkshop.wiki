@@ -30,6 +30,8 @@ Exercises and notes to go with workshop [#50 [Beginner] Back To The Basics](http
 
 ## Geth JavaScript Console
 
+Refer to [Web3 JavaScript app API for 0.2x.x](https://github.com/ethereum/wiki/wiki/JavaScript-API) for a list of commands.
+
 ```javascript
 $ geth --dev console
 
