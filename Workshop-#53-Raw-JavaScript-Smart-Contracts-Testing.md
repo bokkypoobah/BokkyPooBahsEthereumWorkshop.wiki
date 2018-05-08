@@ -9,7 +9,12 @@ Notes to go with [#53 \[Intermediate\] Raw JavaScript Smart Contracts Testing & 
 * [References](#references)
 * [Prerequisites](#prerequisites)
 * [Directories And Files](#directories-and-files)
-* [Shell Script](#shell-script)
+* [Run `geth` in `--dev` mode](#run-geth-in---dev-mode)
+* [Create `00_runGeth.sh` Script To Execute `geth`](#create-00_rungethsh-script-to-execute-geth)
+* [Create `01_runTest1.sh` To Execute The Test](#create-01_runtest1sh-to-execute-the-test)
+* [Create `02_attach.sh` To Attach To The `geth` Instance](#create-02_attachsh-to-attach-to-the-geth-instance)
+* [Create A Sample `Workshop.sol` Smart Contract](#create-a-sample-workshopsol-smart-contract)
+* [Customise `01_runTest1.sh` To Only Display Data Of Interest]()
 * [JavaScript](#javascript)
 
 <br />
@@ -58,78 +63,181 @@ At the end of this workshop, your directory structure and files should resemble 
 
 <hr />
 
-## Shell Script
-
-### Run `geth` in `--dev` mode
+## Run `geth` in `--dev` mode
 
 In `~/Projects/Workshop53/test`, run the following command, and type `exit` to return to your terminal command prompt. This will run `geth` in `--dev` mode with
-a block time of 1 second, and the blockchain data will be stored in ``~/Projects/Workshop53/test/testchain` subdirectory.
+a block time of 1 second, and the blockchain data will be stored in `~/Projects/Workshop53/test/testchain` subdirectory.
 
 ```sh
-geth --dev --dev.period 1 --datadir ./testchain console
+$ geth --dev --dev.period 1 --datadir ./testchain console
+INFO [05-09|03:05:51] Maximum peer count                       ETH=25 LES=0 total=25
+INFO [05-09|03:05:53] Using developer account                  address=0x223b07a19170754cf6414421c8c8633A47Bb1A0d
+INFO [05-09|03:05:53] Starting peer-to-peer node               instance=Geth/v1.8.6-stable-12683fec/darwin-amd64/go1.10
+INFO [05-09|03:05:53] Allocated cache and file handles         database=/Users/bok/Projects/Workshop53/test/testchain/geth/chaindata cache=768 handles=128
+INFO [05-09|03:05:53] Writing custom genesis block 
+...
+INFO [05-09|03:05:53] Etherbase automatically configured       address=0x223b07a19170754cf6414421c8c8633A47Bb1A0d
+INFO [05-09|03:05:53] Starting mining operation 
+INFO [05-09|03:05:53] Commit new mining work                   number=1 txs=0 uncles=0 elapsed=347.117µs
+INFO [05-09|03:05:53] Successfully sealed new block            number=1 hash=60833f…cfbd4f
+INFO [05-09|03:05:53] 🔨 mined potential block                  number=1 hash=60833f…cfbd4f
+INFO [05-09|03:05:53] Commit new mining work                   number=2 txs=0 uncles=0 elapsed=351.32µs
+INFO [05-09|03:05:54] Successfully sealed new block            number=2 hash=e58da5…aab844
+INFO [05-09|03:05:54] 🔨 mined potential block                  number=2 hash=e58da5…aab844
+> eth.accounts;
+["0x223b07a19170754cf6414421c8c8633a47bb1a0d"]
+> exit
+INFO [05-09|03:06:06] IPC endpoint closed                      endpoint=/Users/bok/Projects/Workshop53/test/testchain/geth.ipc
+...
+INFO [05-09|03:06:06] whisper stopped 
 ```
 
+<br />
 
-Run Go-Ethereum (`geth`) in `--dev` mode
+Before issuing the `exit` command, you can try out other commands like those listed below:
 
-
-Create a file in your test subdirectory named e.g. `00_runGeth.sh` with the following contents:
-
+```sh
+> eth.getBalance(eth.accounts[0])
+1.15792089237316195423570985008687907853269984665640564039457584007913129639927e+77
+> eth.blockNumber
+233
 ```
+
+<br />
+
+<hr />
+
+## Create `00_runGeth.sh` Script To Execute `geth`
+
+Create the file `00_runGeth.sh` in your `~/Projects/Workshop53/test` subdirectory with the following contents:
+
+```sh
 #!/bin/sh
 
+# Remove old blockchain data
 rm -f ./testchain/geth/chaindata/*
 
 geth --dev --dev.period 1 --datadir ./testchain console
 ```
 
-Save the file, then run the following command to turn on the executable bit:
+After you have saved the file, run the following command to turn on the executable bit:
 
-```
+```sh
 chmod 700 00_runGeth.sh
 ```
 
-To execute your command:
+To execute your `00_runGeth.sh` script, type the following command in your terminal command line:
 
-```
+```sh
 ./00_runGeth.sh
 ```
 
-Create the file `01_runTest1.sh` with the following content:
+<br />
 
-```
+<hr />
+
+## Create `01_runTest1.sh` To Execute The Test
+
+Create the file `01_runTest1.sh` in your `~/Projects/Workshop53/test` subdirectory with the following contents:
+
+```sh
 #!/bin/sh
 
 geth --datadir ./testchain attach
 ```
 
-Save the file, then run the following command to turn on the executable bit:
+After you have saved the file, run the following command to turn on the executable bit:
 
-```
+```sh
 chmod 700 01_runTest1.sh
 ```
 
-Copy the first `01_runTest1.sh` into a new `02_attach.sh` so we can use this to attach to the
-`geth` node. We will be editing `01_runTest1.sh` to build our testing.
+We will later add contents to this file to execute our desired tests.
+
+<br />
+
+<hr />
+
+## Create `02_attach.sh` To Attach To The `geth` Instance
+
+Create the file `02_attach.sh` in your `~/Projects/Workshop53/test` subdirectory by copying `01_runTest1.sh` into a new `02_attach.sh` file so we can use this to attach to the `geth` node.
+
+You can type `./02_attach.sh` to attach to the `geth` instance started by the `00_runGeth.sh` script.
+
+Open up a terminal and change to the `~/Projects/Workshop53/test` subdirectory. Run `./00_runGeth.sh` and leave this process running. You can later shut down the this process by typing
+`exit` in the `geth` command line.
+
+Open up a second terminal and change to the `~/Projects/Workshop53/test` subdirectory. You can test out the `./01_runTest1.sh` and `./02_attach.sh` scripts.
+
+<br />
+
+<hr />
+
+## Create A Sample `Workshop.sol` Smart Contract
+
+Create a sample `Workshop.sol` smart contract in your `~/Projects/Workshop53/contracts` subdirectory with the following contents:
+
+```javascript
+pragma solidity ^0.4.23;
+
+contract Workshop {
+
+    string public var1;
+    uint public var2;
+
+    constructor () public {
+        var1 = "hello";
+        var2 = 123;
+    }
+
+    function setVar1(string _var1) public {
+        var1 = _var1;
+    }
+
+    function setVar2(uint _var2) public {
+        var2 = _var2;
+    }
+}
+```
+
+You can paste the content of this file into http://remix.ethereum.org to test it out.
+
+<br />
+
+<hr />
+
+## Customise `01_runTest1.sh` To Only Display Data Of Interest
 
 We now modify our `01_runTest1.sh` testing script to extract only the data we want to see:
 
-```
+```sh
 #!/bin/sh
 
+# Run `geth` with the commands between the `EOF` markers, searching for lines containing the `RESULT: ` text and remove this `RESULT: ` text from the displayed lines.
 geth --datadir ./testchain attach << EOF | grep "RESULT: " | sed "s/RESULT: //"
 // geth --datadir ./testchain attach << EOF
 
-eth.accounts;
+// Display the first account
+console.log("RESULT: eth.accounts[0]: " + eth.accounts[0]);
 
-console.log("RESULT: eth.accounts[0]: " + eth.accountsx[0]);
-
+// Display the balance of the first account
 console.log("RESULT: balance: " + web3.fromWei(eth.getBalance(eth.accounts[0]), "ether") + " ETH");
 
+// Display some text
 console.log("RESULT: hello");
 
 EOF
 ```
+
+You can now run this script `./01_runTest1.sh` to display the following text:
+
+```sh
+$ ./01_runTest1.sh
+eth.accounts[0]: 0x223b07a19170754cf6414421c8c8633a47bb1a0d
+balance: 1.15792089237316195423570985008687907853269984665640564039457584007913129639927e+59 ETH
+hello
+```
+
 
 Create the `Workshop.sol` in your contracts subdirectory:
 
