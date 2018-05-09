@@ -16,6 +16,7 @@ Notes to go with [#53 \[Intermediate\] Raw JavaScript Smart Contracts Testing & 
 * [Create A Sample `Workshop.sol` Smart Contract](#create-a-sample-workshopsol-smart-contract)
 * [Customise `01_runTest1.sh` To Only Display Data Of Interest](#customise-01_runtest1sh-to-only-display-data-of-interest)
 * [Customise `01_runTest1.sh` To Execute Your Contract Deployment And Tests](#customise-01_runtest1sh-to-execute-your-contract-deployment-and-tests)
+* [Further Information](#further-information)
 
 <br />
 
@@ -353,3 +354,23 @@ modifyVars2TxReceipt={"blockHash":"0xed71e433960c495dd5dc840d1a6f0dc5a5fd8b1ccad
 var1=Hello, World!4567890123456789012345
 var2=456
 ```
+
+<br />
+
+<hr />
+
+## Further Information
+
+See [BokkyPooBah's Token Teleportation Service Smart Contract/test/](https://github.com/bokkypoobah/BokkyPooBahsTokenTeleportationServiceSmartContract/tree/ea00037faf9f1f02f6d941bb5abcff09ea03c0a7/test), in particular:
+
+* [00_runGeth.sh](https://github.com/bokkypoobah/BokkyPooBahsTokenTeleportationServiceSmartContract/blob/ea00037faf9f1f02f6d941bb5abcff09ea03c0a7/test/00_runGeth.sh)
+  that includes the parameter `--targetgaslimit 994712388` to increase the block gas limit
+* [functions.js](https://github.com/bokkypoobah/BokkyPooBahsTokenTeleportationServiceSmartContract/blob/ea00037faf9f1f02f6d941bb5abcff09ea03c0a7/test/functions.js)
+  that includes a list of convenience functions such as `unlockAccounts(...)`, `printBalances()`, `printTxData(...)`, `failIfTxStatusError(...)`,
+  `passIfTxStatusError(...)`, `waitUntil(...)`, `waitUntilBlock(...)`, `printTokenContractDetails()`
+* [01_test1.sh](https://github.com/bokkypoobah/BokkyPooBahsTokenTeleportationServiceSmartContract/blob/ea00037faf9f1f02f6d941bb5abcff09ea03c0a7/test/01_test1.sh)
+  that includes the `functions.js` file and uses the convenience functions
+* [test1output.txt](https://github.com/bokkypoobah/BokkyPooBahsTokenTeleportationServiceSmartContract/blob/ea00037faf9f1f02f6d941bb5abcff09ea03c0a7/test/test1output.txt)
+  that includes all the output from the `geth attach` command execution
+* [test1results.txt](https://github.com/bokkypoobah/BokkyPooBahsTokenTeleportationServiceSmartContract/blob/ea00037faf9f1f02f6d941bb5abcff09ea03c0a7/test/test1results.txt)
+  that includes only the information from `test1output.txt` that I am interested in
