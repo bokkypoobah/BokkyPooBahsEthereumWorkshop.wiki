@@ -123,7 +123,7 @@ geth --dev --dev.period 1 --datadir ./testchain console
 After you have saved the file, run the following command to turn on the executable bit:
 
 ```sh
-chmod 700 00_runGeth.sh
+chmod u+x 00_runGeth.sh
 ```
 
 To execute your `00_runGeth.sh` script, type the following command in your terminal command line:
@@ -149,7 +149,7 @@ geth --datadir ./testchain attach
 After you have saved the file, run the following command to turn on the executable bit:
 
 ```sh
-chmod 700 01_runTest1.sh
+chmod u+x 01_runTest1.sh
 ```
 
 We will later add contents to this file to execute our desired tests.
