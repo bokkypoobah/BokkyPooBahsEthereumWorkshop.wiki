@@ -22,3 +22,4 @@
 * **[Social Alpha Foundation:](https://www.socialalphafoundation.org/)** Funding social good and education focused projects.
 * **[Trinkler Fellowship:](https://trinkler.software/fellowship/)** Funding to build products that make the world a better place.
 * **[ETH Global:](http://ethglobal.co/)** Funding Ethereum hackathons worldwide.
+* **[XYO Network:](https://xyo.network/developer-grants/)**Developer grants.
