@@ -15,10 +15,10 @@
 
 ## Community Grant Funding
 * **[Ethereum Foundation:](https://blog.ethereum.org/2018/05/02/announcing-may-2018-cohort-ef-grants/)** Funding Public infrastructure and community goods.
-* **[Aragon Nest:](https://wiki.aragon.one/nest/):** Funding projects and tools that support the Ethereum Ecosystem.
-* **[Ethereum Community Fund](https://ecf.network/):** Funding projects that helps grow the Ethereum Ecosystem.
-* **[Maker Fund:](https://stable.fund/):** Funding projects that use the MakerDAO Dai stablecoin.
-* **[Zcash Foundation:](https://github.com/ZcashFoundation):** Funding privacy blockchain projects and initiatives.
+* **[Aragon Nest:](https://wiki.aragon.one/nest/)** Funding projects and tools that support the Ethereum Ecosystem.
+* **[Ethereum Community Fund:](https://ecf.network/)** Funding projects that helps grow the Ethereum Ecosystem.
+* **[Maker Fund:](https://stable.fund/)** Funding projects that use the MakerDAO Dai stablecoin.
+* **[Zcash Foundation:](https://github.com/ZcashFoundation)** Funding privacy blockchain projects and initiatives.
 * **[Social Alpha Foundation:](https://www.socialalphafoundation.org/)** Funding social good and education focused projects.
-* **[Trinkler Fellowship](https://trinkler.software/fellowship/):** Funding one year fellowships to build products that makes the world a better place.
-* **[ETH Global](http://ethglobal.co/):** Funding Ethereum hackathons worldwide.
+* **[Trinkler Fellowship:](https://trinkler.software/fellowship/)** One year of funding to build products that make the world a better place.
+* **[ETH Global:](http://ethglobal.co/)** Funding Ethereum hackathons worldwide.
