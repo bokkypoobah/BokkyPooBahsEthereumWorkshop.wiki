@@ -20,5 +20,5 @@
 * **[Maker Fund:](https://stable.fund/)** Funding projects that use the MakerDAO Dai stablecoin.
 * **[Zcash Foundation:](https://github.com/ZcashFoundation)** Funding privacy blockchain projects and initiatives.
 * **[Social Alpha Foundation:](https://www.socialalphafoundation.org/)** Funding social good and education focused projects.
-* **[Trinkler Fellowship:](https://trinkler.software/fellowship/)** One year of funding to build products that make the world a better place.
+* **[Trinkler Fellowship:](https://trinkler.software/fellowship/)** Funding to build products that make the world a better place.
 * **[ETH Global:](http://ethglobal.co/)** Funding Ethereum hackathons worldwide.
