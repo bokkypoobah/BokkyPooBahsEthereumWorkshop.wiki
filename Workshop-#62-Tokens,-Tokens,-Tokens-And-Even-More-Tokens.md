@@ -1,6 +1,12 @@
 Exercise for [#62 [Beginner/Intermediate] Tokens, Tokens, Tokens And Even More Tokens](https://www.meetup.com/BokkyPooBahs-Ethereum-Workshop/events/251614425/).
 
-The exercises below will show you the ability for buggy/subversive token contracts to cause unintended behaviour in calling smart contracts.
+The exercises below will show you the ability for buggy/subversive token contracts to cause unintended behaviour in calling smart contracts, and proposes additional checks for smart contracts to handle the deposit and withdrawal of tokens from unknown token contracts.
+
+In the Bad token, both `transfer(...)` and `transferFrom(...)` functions do not throw an error if there is insufficient balance to transfer, and always return *true*.
+
+In the Partially Bad token, `transfer(...)` does not return a status and does not throw an error. `transferFrom(...)` will always return true.
+
+From [ERC20](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-20.md), if the transfer is successful, both `transfer(...)` and `transferFrom(...)` should return true. Otherwise these functions should throw an error, or return false.
 
 <br />
 
@@ -12,11 +18,13 @@ The exercises below will show you the ability for buggy/subversive token contrac
   * [Addresses](#addresses)
   * [TokenBank For Solidity 0.4.18 Address And ABI](#tokenbank-for-solidity-0418-address-and-abi)
   * [TokenBank For Solidity 0.4.24 Address And ABI](#tokenbank-for-solidity-0424-address-and-abi)
+  * [TokenBank For Solidity 0.4.24 With Checks Address And ABI](#tokenbank-for-solidity-0424-with-checks-address-and-abi)
   * [Good Token Address And ABI](#good-token-address-and-abi)
   * [Bad Token Address And ABI](#bad-token-address-and-abi)
   * [Partially Bad Token Address And ABI](#partially-bad-token-address-and-abi)
 * [TokenBank For Solidity 0.4.18](#tokenbank-for-solidity-0418)
 * [TokenBank For Solidity 0.4.24](#tokenbank-for-solidity-0424)
+* [TokenBank For Solidity 0.4.24 With Checks](#tokenbank-for-solidity-0424-with-checks)
 * [Good Token](#good-token)
 * [Bad Token](#bad-token)
 * [Partially Bad Token](#partially-bad-token)
@@ -27,7 +35,7 @@ The exercises below will show you the ability for buggy/subversive token contrac
 
 ## Exercises
 
-The 2 versions of TokenBank allow you to `depositTokens(tokenAddress, tokens)` and `withdrawTokens(tokenAddress, tokens)`. After depositing tokens you should be able to check your token balance by calling `balanceOf(tokenAddress, {your address})`.
+The first 2 versions of TokenBank allow you to `depositTokens(tokenAddress, tokens)` and `withdrawTokens(tokenAddress, tokens)`. After depositing tokens you should be able to check your token balance by calling `balanceOf(tokenAddress, {your address})`.
 
 Note that you have to call `token.approve(tokenBankAddress, tokens)` before being able to call `depositTokens(tokenAddress, tokens)`.
 
@@ -67,10 +75,21 @@ Try this exercise
 
 <br />
 
+### TokenBank 0.4.24 With Checks Should Work Correctly
+
+For all three GOOD, BAD and PBAD token contracts.
+
+Test it out.
+
+Note that the BAD (0x765CE7065813aaD399D5d2576f19Aae9d53eBBec) and PBAD (0x5f7790574933fea2acd6e8c6a08b1104e1bc4d56) token contracts addresses have been enabled by calling `enableImpairedTokenContract(...)`, in [0x9523c6ff](https://ropsten.etherscan.io/tx/0x9523c6ffa91f609f9917b44a5a3fca901eb9d0a86438e40cba40d70151b1020d) and [0x449aafc9](https://ropsten.etherscan.io/tx/0x449aafc97e326f33bc3211e5202bd707b685b80de9cd0d9af3fd9b22cd0bb895) respectively.
+
+<br />
+
 ### Addresses
 
 * [TokenBank For Solidity 0.4.18](https://ropsten.etherscan.io/address/0xecE242322e168C46D032F35964C2db4c5326907c#code) - [0xecE242322e168C46D032F35964C2db4c5326907c](https://ropsten.etherscan.io/address/0xecE242322e168C46D032F35964C2db4c5326907c)
 * [TokenBank For Solidity 0.4.24](https://ropsten.etherscan.io/address/0x599F97AFB54ee5430E1885BBc0B8eB8107f53FD4#code) - [0x599F97AFB54ee5430E1885BBc0B8eB8107f53FD4](https://ropsten.etherscan.io/address/0x599F97AFB54ee5430E1885BBc0B8eB8107f53FD4)
+* [TokenBank For Solidity 0.4.24 With Checks](https://ropsten.etherscan.io/address/0xc088b2945129b223abfe2642bd8f0c9b79053a9d#code) - [0xc088b2945129b223abfe2642bd8f0c9b79053a9d](https://ropsten.etherscan.io/address/0xc088b2945129b223abfe2642bd8f0c9b79053a9d)
 * [Good Token](https://ropsten.etherscan.io/address/0xd33428f2ABDf06c75e7e51787978420EEb8D2f46#code) - [0xd33428f2ABDf06c75e7e51787978420EEb8D2f46](https://ropsten.etherscan.io/address/0xd33428f2ABDf06c75e7e51787978420EEb8D2f46) - [token explorer](https://ropsten.etherscan.io/token/0xd33428f2abdf06c75e7e51787978420eeb8d2f46)
 * [Bad Token](https://ropsten.etherscan.io/address/0x765CE7065813aaD399D5d2576f19Aae9d53eBBec#code) - [0x765CE7065813aaD399D5d2576f19Aae9d53eBBec](https://ropsten.etherscan.io/address/0x765CE7065813aaD399D5d2576f19Aae9d53eBBec) - [token explorer](https://ropsten.etherscan.io/token/0x765CE7065813aaD399D5d2576f19Aae9d53eBBec)
 * [Partially Bad Token](https://ropsten.etherscan.io/address/0x5f7790574933fea2acd6e8c6a08b1104e1bc4d56#code) - [0x5f7790574933fea2acd6e8c6a08b1104e1bc4d56](https://ropsten.etherscan.io/address/0x5f7790574933fea2acd6e8c6a08b1104e1bc4d56) - [token explorer](https://ropsten.etherscan.io/token/0x5f7790574933fea2acd6e8c6a08b1104e1bc4d56)
@@ -90,6 +109,14 @@ Try this exercise
 > 0x599F97AFB54ee5430E1885BBc0B8eB8107f53FD4
 
 > [{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokens","type":"uint256"}],"name":"withdrawTokens","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokens","type":"uint256"}],"name":"depositTokens","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"},{"name":"","type":"address"}],"name":"balances","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokenOwner","type":"address"}],"name":"balanceOf","outputs":[{"name":"tokens","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"name":"depositor","type":"address"},{"indexed":false,"name":"tokenAddress","type":"address"},{"indexed":false,"name":"tokens","type":"uint256"},{"indexed":false,"name":"balanceAfter","type":"uint256"}],"name":"TokensDeposited","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"name":"withdrawer","type":"address"},{"indexed":false,"name":"tokenAddress","type":"address"},{"indexed":false,"name":"tokens","type":"uint256"},{"indexed":false,"name":"balanceAfter","type":"uint256"}],"name":"TokensWithdrawn","type":"event"}]
+
+<br />
+
+### TokenBank For Solidity 0.4.24 With Checks Address And ABI
+
+> 0xc088B2945129B223abfE2642bD8f0c9B79053a9D
+
+> [{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokens","type":"uint256"}],"name":"withdrawTokens","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokens","type":"uint256"}],"name":"depositTokens","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":false,"inputs":[],"name":"acceptOwnership","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[],"name":"owner","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"},{"name":"","type":"address"}],"name":"balances","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"newOwner","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"_newOwner","type":"address"}],"name":"transferOwnership","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokenOwner","type":"address"}],"name":"balanceOf","outputs":[{"name":"tokens","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"enabled","type":"bool"}],"name":"enableImpairedTokenContract","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"name":"depositor","type":"address"},{"indexed":false,"name":"tokenAddress","type":"address"},{"indexed":false,"name":"tokens","type":"uint256"},{"indexed":false,"name":"balanceAfter","type":"uint256"}],"name":"TokensDeposited","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"name":"withdrawer","type":"address"},{"indexed":false,"name":"tokenAddress","type":"address"},{"indexed":false,"name":"tokens","type":"uint256"},{"indexed":false,"name":"balanceAfter","type":"uint256"}],"name":"TokensWithdrawn","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"name":"_from","type":"address"},{"indexed":true,"name":"_to","type":"address"}],"name":"OwnershipTransferred","type":"event"}]
 
 <br />
 
@@ -335,6 +362,172 @@ var tokenbank24 = tokenbank24Contract.new(
 ```
 
 Deployed to https://ropsten.etherscan.io/address/0x599F97AFB54ee5430E1885BBc0B8eB8107f53FD4#code
+
+<hr />
+
+<br />
+
+## TokenBank For Solidity 0.4.24 With Checks
+
+Buggy or malicious token contracts can prevent a smart contracts deposit tokens and withdraw tokens functionality from working correctly:
+
+* In the Bad token, both `transfer(...)` and `transferFrom(...)` functions do not throw an error if there is insufficient balance to transfer, and always return *true*.
+* In the Partially Bad token, `transfer(...)` does not return a status and does not throw an error. `transferFrom(...)` will always return true.
+* From [ERC20](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-20.md), if the transfer is successful, both `transfer(...)` and `transferFrom(...)` should return true. Otherwise these functions should throw an error, or return false.
+
+The following code is an improvement on the previous TokenBank smart contract by adding checks to protect against these buggy or malicious token contracts. 
+
+```javascript
+pragma solidity 0.4.24;
+
+// ----------------------------------------------------------------------------
+// TokenBank 0.4.24 - To demonstrate deposit and withdrawal of tokens
+// with additional checks to confirm that the token transfers have taken place
+//
+//
+// Enjoy.
+//
+// (c) BokkyPooBah / Bok Consulting Pty Ltd 2018. The MIT Licence.
+// ----------------------------------------------------------------------------
+
+
+// ----------------------------------------------------------------------------
+// Safe maths
+// ----------------------------------------------------------------------------
+library SafeMath {
+    function add(uint a, uint b) internal pure returns (uint c) {
+        c = a + b;
+        require(c >= a);
+    }
+    function sub(uint a, uint b) internal pure returns (uint c) {
+        require(b <= a);
+        c = a - b;
+    }
+    function mul(uint a, uint b) internal pure returns (uint c) {
+        c = a * b;
+        require(a == 0 || c / a == b);
+    }
+    function div(uint a, uint b) internal pure returns (uint c) {
+        require(b > 0);
+        c = a / b;
+    }
+}
+
+
+// ----------------------------------------------------------------------------
+// ERC Token Standard #20 Interface
+// https://github.com/ethereum/EIPs/blob/master/EIPS/eip-20.md
+// ----------------------------------------------------------------------------
+contract ERC20Interface {
+    function totalSupply() public constant returns (uint);
+    function balanceOf(address tokenOwner) public constant returns (uint balance);
+    function allowance(address tokenOwner, address spender) public constant returns (uint remaining);
+    function transfer(address to, uint tokens) public returns (bool success);
+    function approve(address spender, uint tokens) public returns (bool success);
+    function transferFrom(address from, address to, uint tokens) public returns (bool success);
+
+    event Transfer(address indexed from, address indexed to, uint tokens);
+    event Approval(address indexed tokenOwner, address indexed spender, uint tokens);
+}
+
+
+// ----------------------------------------------------------------------------
+// Owned contract
+// ----------------------------------------------------------------------------
+contract Owned {
+    address public owner;
+    address public newOwner;
+
+    event OwnershipTransferred(address indexed _from, address indexed _to);
+
+    constructor() public {
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner {
+        require(msg.sender == owner);
+        _;
+    }
+
+    function transferOwnership(address _newOwner) public onlyOwner {
+        newOwner = _newOwner;
+    }
+    function acceptOwnership() public {
+        require(msg.sender == newOwner);
+        emit OwnershipTransferred(owner, newOwner);
+        owner = newOwner;
+        newOwner = address(0);
+    }
+}
+
+
+// ----------------------------------------------------------------------------
+// TokenBank with checks to protect against buggy or malicious token contracts
+// ----------------------------------------------------------------------------
+contract TokenBankWithCheck is Owned {
+    using SafeMath for uint;
+
+    mapping(address => mapping(address => uint)) public balances;
+    mapping(address => bool) enableImpairedTokenContracts;
+
+    event TokensDeposited(address depositor, address tokenAddress, uint tokens, uint balanceAfter);
+    event TokensWithdrawn(address withdrawer, address tokenAddress, uint tokens, uint balanceAfter);
+
+    function enableImpairedTokenContract(address tokenAddress, bool enabled) public onlyOwner {
+        enableImpairedTokenContracts[tokenAddress] = enabled;
+    }
+
+    function depositTokens(address tokenAddress, uint tokens) public {
+        require(tokenAddress != 0 && tokens != 0);
+        uint balanceBefore = ERC20Interface(tokenAddress).balanceOf(address(this));
+        require(ERC20Interface(tokenAddress).transferFrom(msg.sender, this, tokens) || enableImpairedTokenContracts[tokenAddress]);
+        uint balanceAfter = ERC20Interface(tokenAddress).balanceOf(address(this));
+        require(balanceBefore.add(tokens) == balanceAfter);
+        balances[tokenAddress][msg.sender] = balances[tokenAddress][msg.sender].add(tokens);
+        emit TokensDeposited(msg.sender, tokenAddress, tokens, balances[tokenAddress][msg.sender]);
+    }
+
+    function withdrawTokens(address tokenAddress, uint tokens) public {
+        require(tokenAddress != 0 && tokens != 0);
+        require(balances[tokenAddress][msg.sender] >= tokens);
+        uint balanceBefore = ERC20Interface(tokenAddress).balanceOf(address(this));
+        require(ERC20Interface(tokenAddress).transfer(msg.sender, tokens) || enableImpairedTokenContracts[tokenAddress]);
+        uint balanceAfter = ERC20Interface(tokenAddress).balanceOf(address(this));
+        require(balanceAfter.add(tokens) == balanceBefore);
+        balances[tokenAddress][msg.sender] = balances[tokenAddress][msg.sender].sub(tokens);
+        emit TokensWithdrawn(msg.sender, tokenAddress, tokens, balances[tokenAddress][msg.sender]);
+    }
+
+    function balanceOf(address tokenAddress, address tokenOwner) public view returns (uint tokens) {
+        return balances[tokenAddress][tokenOwner];
+    }
+}
+```
+
+<br />
+
+```javascript
+var tokenbankwithcheckContract = web3.eth.contract([{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokens","type":"uint256"}],"name":"withdrawTokens","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokens","type":"uint256"}],"name":"depositTokens","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":false,"inputs":[],"name":"acceptOwnership","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[],"name":"owner","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"},{"name":"","type":"address"}],"name":"balances","outputs":[{"name":"","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":true,"inputs":[],"name":"newOwner","outputs":[{"name":"","type":"address"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"_newOwner","type":"address"}],"name":"transferOwnership","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"constant":true,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"tokenOwner","type":"address"}],"name":"balanceOf","outputs":[{"name":"tokens","type":"uint256"}],"payable":false,"stateMutability":"view","type":"function"},{"constant":false,"inputs":[{"name":"tokenAddress","type":"address"},{"name":"enabled","type":"bool"}],"name":"enableImpairedTokenContract","outputs":[],"payable":false,"stateMutability":"nonpayable","type":"function"},{"anonymous":false,"inputs":[{"indexed":false,"name":"depositor","type":"address"},{"indexed":false,"name":"tokenAddress","type":"address"},{"indexed":false,"name":"tokens","type":"uint256"},{"indexed":false,"name":"balanceAfter","type":"uint256"}],"name":"TokensDeposited","type":"event"},{"anonymous":false,"inputs":[{"indexed":false,"name":"withdrawer","type":"address"},{"indexed":false,"name":"tokenAddress","type":"address"},{"indexed":false,"name":"tokens","type":"uint256"},{"indexed":false,"name":"balanceAfter","type":"uint256"}],"name":"TokensWithdrawn","type":"event"},{"anonymous":false,"inputs":[{"indexed":true,"name":"_from","type":"address"},{"indexed":true,"name":"_to","type":"address"}],"name":"OwnershipTransferred","type":"event"}]);
+var tokenbankwithcheck = tokenbankwithcheckContract.new(
+   {
+     from: web3.eth.accounts[1],
+     data: '0x608060405260008054600160a060020a03191633179055610924806100256000396000f3006080604052600436106100985763ffffffff7c010000000000000000000000000000000000000000000000000000000060003504166306b091f9811461009d57806366168bd7146100c357806379ba5097146100e75780638da5cb5b146100fc578063c23f001f1461012d578063d4ee1d9014610166578063f2fde38b1461017b578063f7888aec1461019c578063fd89a9b5146101c3575b600080fd5b3480156100a957600080fd5b506100c1600160a060020a03600435166024356101e9565b005b3480156100cf57600080fd5b506100c1600160a060020a03600435166024356104b7565b3480156100f357600080fd5b506100c161075b565b34801561010857600080fd5b506101116107e3565b60408051600160a060020a039092168252519081900360200190f35b34801561013957600080fd5b50610154600160a060020a03600435811690602435166107f2565b60408051918252519081900360200190f35b34801561017257600080fd5b5061011161080f565b34801561018757600080fd5b506100c1600160a060020a036004351661081e565b3480156101a857600080fd5b50610154600160a060020a0360043581169060243516610864565b3480156101cf57600080fd5b506100c1600160a060020a03600435166024351515610891565b600080600160a060020a0384161580159061020357508215155b151561020e57600080fd5b600160a060020a038416600090815260026020908152604080832033845290915290205483111561023e57600080fd5b6040805160e060020a6370a082310281523060048201529051600160a060020a038616916370a082319160248083019260209291908290030181600087803b15801561028957600080fd5b505af115801561029d573d6000803e3d6000fd5b505050506040513d60208110156102b357600080fd5b5051604080517fa9059cbb000000000000000000000000000000000000000000000000000000008152336004820152602481018690529051919350600160a060020a0386169163a9059cbb916044808201926020929091908290030181600087803b15801561032157600080fd5b505af1158015610335573d6000803e3d6000fd5b505050506040513d602081101561034b57600080fd5b5051806103705750600160a060020a03841660009081526003602052604090205460ff165b151561037b57600080fd5b6040805160e060020a6370a082310281523060048201529051600160a060020a038616916370a082319160248083019260209291908290030181600087803b1580156103c657600080fd5b505af11580156103da573d6000803e3d6000fd5b505050506040513d60208110156103f057600080fd5b5051905081610405828563ffffffff6108d316565b1461040f57600080fd5b600160a060020a0384166000908152600260209081526040808320338452909152902054610443908463ffffffff6108e316565b600160a060020a038516600081815260026020908152604080832033808552908352928190208590558051928352908201929092528082018690526060810192909252517f6b83b455c317523498e4e86849438d4356ad79ba6b355a5e6d5bc05eca6c780f9181900360800190a150505050565b600080600160a060020a038416158015906104d157508215155b15156104dc57600080fd5b6040805160e060020a6370a082310281523060048201529051600160a060020a038616916370a082319160248083019260209291908290030181600087803b15801561052757600080fd5b505af115801561053b573d6000803e3d6000fd5b505050506040513d602081101561055157600080fd5b5051604080517f23b872dd000000000000000000000000000000000000000000000000000000008152336004820152306024820152604481018690529051919350600160a060020a038616916323b872dd916064808201926020929091908290030181600087803b1580156105c557600080fd5b505af11580156105d9573d6000803e3d6000fd5b505050506040513d60208110156105ef57600080fd5b5051806106145750600160a060020a03841660009081526003602052604090205460ff165b151561061f57600080fd5b6040805160e060020a6370a082310281523060048201529051600160a060020a038616916370a082319160248083019260209291908290030181600087803b15801561066a57600080fd5b505af115801561067e573d6000803e3d6000fd5b505050506040513d602081101561069457600080fd5b50519050806106a9838563ffffffff6108d316565b146106b357600080fd5b600160a060020a03841660009081526002602090815260408083203384529091529020546106e7908463ffffffff6108d316565b600160a060020a038516600081815260026020908152604080832033808552908352928190208590558051928352908201929092528082018690526060810192909252517f9d572f819ae4f4b4839dda54bcb4cc8d7c2f0a67807db864716b20eafb5153599181900360800190a150505050565b600154600160a060020a0316331461077257600080fd5b60015460008054604051600160a060020a0393841693909116917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a3600180546000805473ffffffffffffffffffffffffffffffffffffffff19908116600160a060020a03841617909155169055565b600054600160a060020a031681565b600260209081526000928352604080842090915290825290205481565b600154600160a060020a031681565b600054600160a060020a0316331461083557600080fd5b6001805473ffffffffffffffffffffffffffffffffffffffff1916600160a060020a0392909216919091179055565b600160a060020a038083166000908152600260209081526040808320938516835292905220545b92915050565b600054600160a060020a031633146108a857600080fd5b600160a060020a03919091166000908152600360205260409020805460ff1916911515919091179055565b8181018281101561088b57600080fd5b6000828211156108f257600080fd5b509003905600a165627a7a72305820c2173d15f6b9db6eeed075c4384b8c4178414cf07d1b2422a82cb4b2e30937860029',
+     gas: '2000000',
+     gasPrice: web3.toWei(10, "gwei")
+   }, function (e, contract){
+    console.log(e, contract);
+    if (typeof contract.address !== 'undefined') {
+         console.log('Contract mined! address: ' + contract.address + ' transactionHash: ' + contract.transactionHash);
+    }
+})
+
+// INFO [06-15|15:08:29] Submitted contract creation              fullhash=0xb02d82c5860d01e23dbd56f9bcc22602d7597ab524fc934cbd3c3b66e8531722 contract=0xc088B2945129B223abfE2642bD8f0c9B79053a9D
+
+```
+
+https://ropsten.etherscan.io/address/0xc088b2945129b223abfe2642bd8f0c9b79053a9d#code
+
+Note that the BAD (0x765CE7065813aaD399D5d2576f19Aae9d53eBBec) and PBAD (0x5f7790574933fea2acd6e8c6a08b1104e1bc4d56) token contracts addresses have been enabled by calling `enableImpairedTokenContract(...)`, in [0x9523c6ff](https://ropsten.etherscan.io/tx/0x9523c6ffa91f609f9917b44a5a3fca901eb9d0a86438e40cba40d70151b1020d) and [0x449aafc9](https://ropsten.etherscan.io/tx/0x449aafc97e326f33bc3211e5202bd707b685b80de9cd0d9af3fd9b22cd0bb895) respectively.
 
 <br />
 
